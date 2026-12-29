@@ -1,4 +1,4 @@
-# StackAlign
+# StackAlign - THINKWORKS
 
 **A guarded Bash toolkit for Linux host inspection and carefully gated administration.**
 
