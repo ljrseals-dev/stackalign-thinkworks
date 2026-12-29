@@ -1,0 +1,822 @@
+bash -n: ok (118 files)
+shellcheck: NOT INSTALLED, skipped
+headers: ok (132 files)
+=== tests/test_agent.sh
+FAIL - agent status
+ok   - plain HTTP remote endpoint rejected
+ok   - legacy agent ask is disabled pending sidecar hardening
+ok   - disabled legacy ask sends no request or host context
+ok   - unknown agent subcommand rejected
+passed=4 failed=1
+SUITE FAILED: tests/test_agent.sh
+=== tests/test_applications.sh
+WordPress application inventory tests: PASS
+=== tests/test_backup.sh
+backup: mysqldump is not installed
+SUITE FAILED: tests/test_backup.sh
+=== tests/test_backup_cli.sh
+backup: mysqldump is not installed
+SUITE FAILED: tests/test_backup_cli.sh
+=== tests/test_cli.sh
+ok   - version
+ok   - version fast path needs no external utilities
+ok   - subcommand help fast path needs no external utilities
+ok   - --version ignores --plan
+ok   - help lists commands
+ok   - help <cmd>
+ok   - site help discloses gated lifecycle actions
+ok   - help unknown cmd -> 64
+ok   - unknown command -> 64
+ok   - no command -> 64
+ok   - trailing --plan on version -> error
+ok   - trailing --yes -> error
+ok   - doctor refuses --apply (read-only)
+ok   - unknown trailing option -> error
+ok   - unknown global flag -> error
+ok   - --plan with --apply rejected
+ok   - install CLI exposes read-only LEMP plan
+ok   - plan <cmd> alias reaches command
+ok   - plan without command -> 64
+ok   - global flags before command accepted and site inventory is read-only
+cli-test	1	1	unset	unset	yes	no	no	yes
+ok   - repo inventory CLI reports trust flags without credential leakage
+ok   - repo inventory rejects unsupported mutating subcommands
+ok   - optimize CLI emits standard plan
+ok   - optimize CLI emits gated super plan
+ok   - optimize apply refuses without mutation implementation
+FAIL - doctor clean host/batched RPM query (rc=0)
+FAIL - doctor: batched FTP daemon detection
+ok   - doctor validates good config
+ok   - doctor flags bad config version
+stackalign: snapshot created (20261229T023923Z-cli)
+ok   - rollback --list shows snapshot
+ok   - rollback without --apply only plans
+ok   - global --plan + trailing --apply rejected, nothing restored
+ok   - rollback --apply restores bytes
+ok   - rollback unknown id -> rc 1
+ok   - rollback needs --list or --to
+ok   - secret gen without --apply only plans
+ok   - secret gen --apply: value on stdout, hash stored
+ok   - secret list shows names only
+ok   - secret gen existing name -> rc 3
+ok   - secret without subcommand -> 64
+ok   - secret gen without name -> 64
+ok   - secret list rejects unexpected option
+passed=40 failed=2
+SUITE FAILED: tests/test_cli.sh
+=== tests/test_config.sh
+ok   - valid allowlisted config loads
+ok   - security password mode parsed
+ok   - default on missing
+ok   - missing without default fails
+ok   - unknown version refused
+ok   - missing [meta] refused
+ok   - same-section duplicate is hard error
+ok   - allow_override: last wins + warning
+ok   - allow_override order-independent
+ok   - unknown section/key rejected
+ok   - invalid enum rejected
+ok   - invalid boolean rejected
+ok   - shell syntax in config rejected as data
+ok   - parse failure clears partial configuration
+ok   - duplicate failure clears configuration
+ok   - missing-file failure clears prior configuration
+ok   - missing argument rejected
+ok   - atomic writer creates owner-only file
+ok   - atomic writer replaces file contents
+ok   - atomic writer preserves mode and ownership
+ok   - atomic writer refuses symlink target
+ok   - atomic writer refuses directory target
+ok   - atomic writer requires absolute target
+ok   - atomic writer refuses concurrent/stale lock without changing target
+ok   - atomic writer keeps old file after staged write failure
+ok   - atomic writer cleans staged files
+passed=26 failed=0
+=== tests/test_db.sh
+database created or already present: app_db
+database helper tests: PASS
+=== tests/test_db_cli.sh
+database CLI plan/validation/drop-gate tests: PASS
+=== tests/test_db_security.sh
+database credential boundary tests: PASS
+=== tests/test_desktop_honeytrap.sh
+STAGED: desktop audit rules/plugin files written; auditd was NOT reloaded or restarted.
+Desktop Honey Trap staging and default-off tests: PASS
+=== tests/test_egress.sh
+ok   render ok
+ok   default-drop output chain
+ok   loopback allowed
+ok   established replies allowed
+ok   DNS restricted to IPv4 resolver
+ok   DNS restricted to IPv6 resolver
+ok   no unconditional DNS
+ok   IPv4 LAN rule
+ok   IPv6 LAN rule
+ok   CIDR allowlist rule
+ok   hostname first address
+ok   hostname second address
+ok   hostname addresses deduplicated
+ok   IPv6 allowlist rule
+ok   unresolved host emits no rule
+ok   unresolved host warned
+ok   ICMPv6 ND egress control emitted
+ok   MLDv2 report emitted
+ok   IPv6 PMTU error emitted
+ok   ICMPv4 errors emitted
+ok   DHCPv6 client rule emitted
+ok   inbound router advertisement not emitted
+ok   no unrestricted ping rule
+ok   render has no non-atomic table preamble
+ok   reject: 1.2.3.4 icmp 80
+ok   reject: 1.2.3.4 tcp 0
+ok   reject: 1.2.3.4 tcp 70000
+ok   reject: 1.2.3.4; rm tcp 80
+ok   reject: bad_host! tcp 443
+ok   reject: 1.2.3.4 tcp 443 extra
+ok   reject: 300.1.1.1 tcp 443
+ok   reject: 1.2.3.4/33 tcp 443
+ok   reject: 1.2.3.999 tcp 443
+ok   reject: 010.0.0.1 tcp 443
+ok   reject: 08.0.0.1 tcp 443
+ok   reject: 1.02.3.4 tcp 443
+ok   reject: ::: tcp 443
+ok   reject: 2001::db8::1 tcp 443
+ok   reject: 1:2:3:4:5:6:7 tcp 443
+ok   reject: 1:2:3:4:5:6:7:8:9 tcp 443
+ok   reject: 12345::1 tcp 443
+ok   reject: :1:2:3:4:5:6:7 tcp 443
+ok   reject: 0.0.0.0/0 tcp 443
+ok   reject: ::/0 tcp 443
+ok   reject: 0::/0 udp 53
+ok   /0 explicit override
+ok   LAN /0 refused
+ok   missing DNS refused
+ok   DNS hostname refused
+ok   DNS CIDR refused
+ok   bad LAN item refused
+ok   invalid file emits no partial ruleset
+ok   unsafe table identifier refused
+ok   apply without timer
+ok   nft check precedes load
+ok   no timer by default
+ok   apply audited to syslog
+ok   nft check failure returns 1
+ok   check failure never loads
+ok   check failure schedules no timer
+FAIL apply with timer (got '1' want '0')
+FAIL revert timer uses replace (got '1' want '0')
+tests/test_egress.sh: line 102: [: : integer expression expected
+FAIL timer scheduled before load (got '1' want '0')
+ok   timer scheduling failure returns 1
+ok   timer failure never loads rules
+FAIL timer failure accurately reported (got '1' want '0')
+ok   apply without new timer
+ok   stale timer cancelled even when secs=0
+ok   stale timer cancelled before new load
+ok   stale timer cancel failure refuses apply
+ok   cancel failure prevents load
+ok   existing table can be atomically replaced
+ok   replacement is checked
+ok   confirm cancels pending timer/service
+ok   confirm stops timer unit
+ok   confirm stops already-fired service
+ok   confirm refuses if table already reverted
+ok   remove cancels revert and deletes table
+ok   remove deletes only egress table
+ok   known neighbours => rc 0
+ok   known labels shown
+ok   multicast MACs skipped
+ok   same MAC deduplicated across IPv4/IPv6
+ok   unknown MAC returns 3
+ok   unknown device singularized
+ok   malformed known file => 64
+ok   unsafe label => 64
+ok   missing known file => 64
+SUITE FAILED: tests/test_egress.sh
+=== tests/test_egress_cli.sh
+egress CLI tests: ok
+=== tests/test_exec.sh
+stackalign: exec openssl (timeout=30s)
+trusted executor: PASS
+=== tests/test_fetch.sh
+ok   - primary success publishes exact bytes
+ok   - primary success does not contact mirrors
+fetch: HTTPS source failed (exit 22); source URL redacted
+fetch: HTTPS source failed (exit 22); source URL redacted
+ok   - fallback success publishes complete mirror bytes
+ok   - sources attempted in declared order
+fetch: HTTPS source failed (exit 22); source URL redacted
+fetch: HTTPS source failed (exit 22); source URL redacted
+fetch: all sources failed; output not published: /tmp/tmp.2iNziglK6i/out/preserved
+ok   - all failures preserve existing output
+fetch: HTTPS source failed (exit 22); source URL redacted
+fetch: all sources failed; output not published: /tmp/tmp.2iNziglK6i/out/not-published
+ok   - all failures publish no partial output
+ok   - temporary downloads cleaned up
+fetch: refusing non-HTTPS or malformed primary URL
+ok   - non-HTTPS URL rejected before curl
+ok   - matching SHA-256 accepted
+fetch: SHA-256 mismatch (expected 0000000000000000000000000000000000000000000000000000000000000000, got 62d33f34d79dd4a4590a760d9f6c6926834eadc87e48b9409e029c61e8aa37dc)
+ok   - mismatched SHA-256 rejected
+fetch: expected SHA-256 must be exactly 64 hexadecimal characters
+ok   - malformed SHA-256 rejected
+fetch: output exists and is not a regular non-symlink file
+ok   - symlink output path rejected without following it
+ok   - T33 exactly one primary pub record required
+ok   - T34 primary fingerprint accepted with a distinct subkey fingerprint
+passed=14 failed=0
+=== tests/test_history.sh
+stackalign: snapshot created (20261229T023924Z-edit)
+stackalign: executing history rollback (20261229T023924Z-edit)
+ok   - file rollback restores bytes
+stackalign: snapshot created (20261229T023924Z-dir)
+stackalign: executing history rollback (20261229T023924Z-dir)
+ok   - directory rollback
+stackalign: snapshot created (20261229T023924Z-create)
+stackalign: executing history rollback (20261229T023924Z-create)
+ok   - rollback removes file that did not exist
+ok   - secrets path refused
+ok   - legacy environment override cannot enable secret snapshots
+ok   - history root mode is private
+ok   - symlinked history root rejected
+ok   - non-canonical snapshot path rejected
+ok   - snapshot path control characters rejected
+ok   - empty snapshot slug rejected
+stackalign: snapshot created (20261229T023924Z-same)
+ok   - idempotent same path+slug
+ok   - list works (4 entries)
+ok   - undo.sh generated
+ok   - snapshot path traversal rejected
+ok   - rollback path traversal rejected
+stackalign: snapshot created (20261229T023924Z-pidtemps)
+ok   - undo stage/backup names are PID-scoped
+passed=16 failed=0
+=== tests/test_honeytrap.sh
+STAGED: Honey Trap files installed; auditd and Fail2Ban were NOT loaded, enabled, restarted, or reconfigured.
+Automatic banning is disabled by default. Active enforcement is NOT VERIFIED.
+[STAGED] /tmp/tmp.vwmRaXzHgX/etc/stackalign/traps/root_ssh_backup.key
+[STAGED] /tmp/tmp.vwmRaXzHgX/usr/local/sbin/stackalign-honeytrap-trigger.sh
+[STAGED] /tmp/tmp.vwmRaXzHgX/etc/audit/rules.d/stackalign-honeytrap.rules
+[STAGED] /tmp/tmp.vwmRaXzHgX/etc/audit/plugins.d/stackalign-honeytrap.conf
+[STAGED] /tmp/tmp.vwmRaXzHgX/etc/fail2ban/filter.d/stackalign-honeytrap.conf
+[STAGED] /tmp/tmp.vwmRaXzHgX/etc/fail2ban/jail.d/stackalign-honeytrap.conf
+[DISABLED] Fail2Ban auto-ban jail is disabled by default.
+ACTIVE STATE: NOT CHECKED; StackAlign stages files only and does not load or restart services.
+Honey Trap staged install safety tests: PASS
+=== tests/test_honeytrap_cli.sh
+Honey Trap CLI staging tests: PASS
+=== tests/test_honeytrap_trigger.sh
+Honey Trap trigger default-off tests: PASS
+=== tests/test_hosting.sh
+ok   - nginx plan is read-only
+ok   - apache plan is read-only
+ok   - hybrid plan is read-only
+ok   - Apache plan declares package, PHP-FPM integration and private backend
+ok   - hybrid plan keeps Apache upstream private
+ok   - Apache plan warns shared PHP-FPM pool is not isolation
+ok   - unknown mode rejected
+ok   - doctor verifies required Apache modules
+passed=8 failed=0
+=== tests/test_hosting_cli.sh
+ok   - CLI exposes Apache plan and explicit apply gate
+ok   - CLI exposes private hybrid upstream plan
+ok   - doctor accepts explicit nginx mode
+ok   - setup refuses non-interactive execution safely
+ok   - CLI refuses apply without changing host
+ok   - CLI rejects unknown hosting mode
+passed=6 failed=0
+=== tests/test_install.sh
+ok   - PLACEHOLDER sha: refused (rc 3), no download
+ok   - malformed sha: refused (rc 3), no download
+FAIL - good release (rc=2: curl: (6) Could not resolve host: github.com
+install.sh: download failed: https://github.com/ljrseals-dev/stackalign/releases/download/v0.0.0-dev/stackalign-0.0.0-dev.tar.gz 2)
+FAIL - --yes moved before 'install' (rc=2: )
+cat: /tmp/tmp.oVQC9F7gtH/bin.out: No such file or directory
+FAIL - --yes extracted from the middle
+cat: /tmp/tmp.oVQC9F7gtH/bin.out: No such file or directory
+FAIL - no args unchanged
+FAIL - exactly one curl call, pinned URL
+FAIL - curl forced to https
+ok   - temp dir cleaned after success
+FAIL - corrupted tarball (rc=2)
+ok   - temp dir cleaned after failure
+FAIL - swapped release refused
+ok   - download failure: rc 2, nothing run
+FAIL - archive member '../evil' (rc=2)
+FAIL - archive member '/tmp/evil-abs' (rc=2)
+FAIL - archive symlink refused (rc=2: curl: (6) Could not resolve host: github.com
+install.sh: download failed: https://github.com/ljrseals-dev/stackalign/releases/download/v0.0.0-dev/stackalign-0.0.0-dev.tar.gz 2)
+FAIL - archive hardlink refused (rc=2: curl: (6) Could not resolve host: github.com
+install.sh: download failed: https://github.com/ljrseals-dev/stackalign/releases/download/v0.0.0-dev/stackalign-0.0.0-dev.tar.gz 2)
+FAIL - exit code propagated (rc=2)
+FAIL - release without bin/stackalign (rc=2)
+FAIL - --quiet handling (rc=2: curl: (6) Could not resolve host: github.com
+install.sh: download failed: https://github.com/ljrseals-dev/stackalign/releases/download/v0.0.0-dev/stackalign-0.0.0-dev.tar.gz 2)
+FAIL - --no-banner handling (rc=2: curl: (6) Could not resolve host: github.com
+install.sh: download failed: https://github.com/ljrseals-dev/stackalign/releases/download/v0.0.0-dev/stackalign-0.0.0-dev.tar.gz 2)
+ok   - static: exactly one curl in code
+ok   - static: no eval / pipe-to-shell
+ok   - static: pins not env-overridable
+passed=8 failed=16
+SUITE FAILED: tests/test_install.sh
+=== tests/test_internet.sh
+ok   - combined public/private plan remains read-only
+ok   - rejects malformed domain
+ok   - rejects out-of-range IPv4
+ok   - rejects unknown access purpose
+ok   - rejects private IPv4
+ok   - rejects loopback IPv4
+ok   - rejects link-local IPv4
+ok   - rejects leading-zero IPv4
+ok   - loads valid owner-only saved config
+ok   - rejects duplicate config keys
+ok   - rejects symlinked config file
+ok   - rejects group/world-readable config
+ok   - rejects relative XDG_CONFIG_HOME
+ok   - refuses symlink-to-directory publish target
+ok   - refuses symlinked config parent
+ok   - refuses directory publish target
+ok   - publishes regular config target atomically
+ok   - Cloudflare Tunnel is not confused with direct-origin A records
+ok   - direct ingress plans A/AAAA to supplied public IP
+ok   - private-only access does not require public DNS
+ok   - doctor reports interface, route, and DNS success
+ok   - doctor propagates interface and DNS failures
+ok   - doctor detects missing default route
+passed=23 failed=0
+=== tests/test_internet_cli.sh
+ok   - internet apply fails closed
+ok   - setup refuses non-interactive execution
+ok   - plan requires saved preferences
+ok   - unknown subcommand rejected
+passed=4 failed=0
+=== tests/test_lemp.sh
+ok   production LEMP roots restricted
+ok   - plan is loopback-only and makes no calls
+ok   - unsafe web root rejected: relative
+ok   - unsafe web root rejected: /tmp/tmp.aKSANc747W/web|injected
+ok   - unsafe web root rejected: /tmp/tmp.aKSANc747W/web/../escape
+ok   - unsafe web root rejected: /tmp/tmp.aKSANc747W/web;worker_processes
+ok   - unsafe web root rejected: /tmp/tmp.aKSANc747W/web//duplicate
+ok   - unsafe web root rejected: /tmp/tmp.aKSANc747W/web/
+ok   - web root resolving through a symlink is rejected
+ok   - invalid web roots cause no package or service calls
+ok   - symlinked health page rejected without following or installing packages
+ok   - symlinked public directory rejected before package installation
+ok   - symlinked MariaDB policy rejected before package installation
+ok   - uses only EL repository package names
+ok   - PHP-FPM pool runs as nginx with matching socket ownership
+ok   - Nginx binds loopback and uses configured document root
+ok   - PHP health page created
+ok   - configuration tests and all service activation commands run
+ok   - MariaDB TCP is loopback-only and risky features are disabled
+ok   - Nginx version disclosure, body size, and dotfile policy are hardened
+ok   - failed config validation restores pre-existing health page
+ok   - failed config validation removes newly created health page
+ok   - MariaDB validation failure restores every managed file
+ok   - incomplete rollback preserves recovery snapshot
+passed=23 failed=0
+=== tests/test_llm.sh
+curl: (7) Failed to connect to 127.0.0.1 port 18080 after 0 ms: Couldn't connect to server
+agent: LLM request failed (curl exit 7); no host actions were attempted
+SUITE FAILED: tests/test_llm.sh
+=== tests/test_llm_host.sh
+ok   local Ollama endpoint health and model inventory
+ok   only numeric loopback endpoint accepted
+ok   Ollama model inventory rejects terminal-control output
+ok   model pull defaults to plan and makes no network request
+ok   model pull remains blocked until expected digest verification exists
+ok   unsafe model identifiers rejected
+ok   non-loopback Ollama management endpoint rejected
+ok   local planner configuration defaults to plan
+ok   explicit configure writes a private config file
+ok   planner safely loads saved local endpoint and model
+ok   configure refuses broad directory permissions without changing them
+ok   configure rejects symlinked config parents
+ok   planner rejects insecure config-file permissions
+ok   planner rejects broadly accessible config parent directories
+ok   planner rejects duplicate configuration keys
+ok   existing local planner config is not overwritten
+ok   CLI configure command is plan-only by default
+ok   CLI configure applies the saved local model
+SUITE FAILED: tests/test_llm_host.sh
+=== tests/test_ops_modules.sh
+test_ops_modules: ok
+=== tests/test_optimize.sh
+ok   - standard plan delegates to tuner
+ok   - super plan remains explicit and gated
+ok   - planning writes no files
+ok   - tuner refusal is propagated
+ok   - invalid mode rejected
+passed=5 failed=0
+=== tests/test_optimize_nginx.sh
+ok   - AI crawler map is defined in http context
+ok   - FastCGI cache zone is declared
+ok   - lookup bypass is configured
+ok   - cache write blocked for bypass and Set-Cookie
+ok   - Authorization requests bypass cache
+ok   - authentication cookies bypass cache
+ok   - upstream Set-Cookie and cache-control policy remains active
+ok   - conditional request headers remain untouched
+passed=8 failed=0
+=== tests/test_oracle_migration.sh
+About to convert CentOS 7 to Oracle Linux. Snapshot: vm-snapshot
+oracle migration wrapper tests: PASS
+=== tests/test_render.sh
+ok   - substitution, no re-expansion
+ok   - trailing newline preserved
+ok   - unbound refused, nothing written
+ok   - ALLOW_UNBOUND substitutes empty
+ok   - idempotent no-op
+ok   - plan writes nothing
+ok   - plan avoids /dev/fd and produces diff
+ok   - plan propagates diff errors
+ok   - mode preserved
+ok   - snapshot hook called before write
+ok   - no sed -i
+passed=11 failed=0
+=== tests/test_repo.sh
+repo: privileged repository directory is fixed at /etc/yum.repos.d
+FAIL - setup writes repo file and imports key
+stat: cannot statx '/tmp/tmp.hgow6myqII/yum.repos.d/stackalign-remi.repo': No such file or directory
+FAIL - repo file mode 0644
+stat: cannot statx '/tmp/tmp.hgow6myqII/yum.repos.d/stackalign-remi.repo': No such file or directory
+repo: privileged repository directory is fixed at /etc/yum.repos.d
+FAIL - setup idempotent
+ok   - key import failure leaves new repo unpublished
+ok   - key import failure preserves prior repo definition
+ok   - refuses symlink-to-directory repo target
+ok   - refuses symlink-to-file repo target
+FAIL - fingerprint spaces/case normalised (rc=64)
+FAIL - fingerprint mismatch: rc 4, no file, no import (rc=64)
+FAIL - multi-key bundle refused (rc=64)
+FAIL - primary fingerprint selection (rc=64)
+ok   - key download failure: nothing written
+ok   - bad name / http url / bad fpr / newline injection all rejected (64), no commands run
+ok   - FTP daemons refused (error=ftp_daemon_refused); no dnf, no repo setup
+ok   - versionlock also refuses FTP
+repo: privileged repository directory is fixed at /etc/yum.repos.d
+FAIL - install flow (rc=64)
+repo: remi not set up and no repo args given; refusing
+FAIL - install idempotent
+ok   - install without repo setup refuses
+trusted-third-party	1	1	0	1	yes	no	no	yes
+disabled-mirror	0	0	unset	unset	no	yes	no	no
+ok   - inventory reports repo policy flags and redacts credential-bearing values
+passed=10 failed=9
+SUITE FAILED: tests/test_repo.sh
+=== tests/test_repo_cache.sh
+FAIL download ok (got '64' want '0')
+FAIL stdout is path only (got '' want '/tmp/tmp.LeyTU2YMUg/cache/pkg-2.0-1.x86_64.rpm')
+ok   hit skips dnf
+FAIL wrong NEVRA rejected (got '64' want '1')
+ls: cannot access '/tmp/tmp.LeyTU2YMUg/cache': No such file or directory
+ok   nothing cached on reject
+FAIL two RPMs rejected (got '64' want '1')
+FAIL bad signature rejected (got '64' want '1')
+ok   invalid nevra '../x'
+ok   invalid nevra 'a/b'
+ok   invalid nevra 'a*b'
+ok   invalid nevra '-rf'
+ok   invalid nevra ''
+ok   invalid nevra 'a b'
+ok   no temp dirs left
+tests/test_repo_cache.sh: line 79: /tmp/tmp.LeyTU2YMUg/cache/pkg-2.0-1.x86_64.rpm: No such file or directory
+FAIL bad hit refetched (got '64' want '0')
+cat: /tmp/tmp.LeyTU2YMUg/cache/pkg-2.0-1.x86_64.rpm: No such file or directory
+FAIL refetched content correct (got '' want 'pkg-2.0-1.x86_64')
+SUITE FAILED: tests/test_repo_cache.sh
+=== tests/test_repo_doctor.sh
+jsonschema is required for doctor contract validation
+SUITE FAILED: tests/test_repo_doctor.sh
+=== tests/test_repo_toml.sh
+ok   pinned resolves + installs
+ok   dnf got manifest version
+ok   versionlock uses pin
+ok   explicit == pin ok
+ok   explicit != pin refused (65)
+ok   no dnf on mismatch
+ok   unknown component, pinned (65)
+ok   duplicate component (65)
+ok   array value => parse fail (65)
+ok   broken manifest fails closed even w/ explicit ver
+ok   invalid pinned_version (65)
+ok   missing pinned_version (65)
+ok   no manifest + pinned (65)
+ok   no manifest + explicit: legacy path ok
+ok   unlisted-by-name pkg, repo name php matches
+ok   injection-shaped version rejected (64)
+=== tests/test_secret.sh
+ok   - machine: 44-char base64 (256-bit) value printed
+ok   - machine: stored hash is SHA-256 of the printed value
+ok   - perms: file 0600, dir 0700
+ok   - value never written to disk
+ok   - machine: no HIBP call, no argon2 (primitives not confused)
+ok   - two machine secrets differ
+ok   - xtrace causes secret generation to fail closed
+ok   - existing name refused (rc 3), file untouched
+ok   - bad name / unknown mode / path traversal -> 64
+ok   - plan mode: nothing generated or written
+ok   - HIBP: breached=0, clean=1, unreachable=2
+ok   - HIBP: only the 5-char prefix is sent (k-anonymity)
+ok   - passphrase: 6 words, >=15 chars
+ok   - passphrase: every word is from the wordlist
+ok   - passphrase: Argon2id (m=16 MiB, t=2, p=1) stored, not SHA-256
+ok   - password passed via stdin, not argv
+ok   - passphrase never written to disk
+ok   - passphrase: HIBP checked once
+ok   - breached draws are redrawn
+ok   - all draws breached: rc 4, nothing stored
+ok   - HIBP unreachable: rc 6, nothing printed or stored
+ok   - missing/short wordlist -> 5; <6 words -> 64
+ok   - argon2 missing: rc 5, no fallback hash, nothing printed
+ok   - legacy: 24 chars, Argon2id, no HIBP call
+ok   - legacy shorter than 20 refused
+ok   - list: names only, no hashes/values
+ok   - list on empty/missing dir is empty
+passed=27 failed=0
+=== tests/test_security_host_audits.sh
+security host-audit fixture and negative checks: PASS
+=== tests/test_selfupdate.sh
+gpg: checking the trustdb
+gpg: marginals needed: 3  completes needed: 1  trust model: pgp
+gpg: depth: 0  valid:   2  signed:   0  trust: 0-, 0q, 0n, 0m, 0f, 2u
+PASS accepts stable semantic version
+PASS accepts prerelease/build suffix syntax
+PASS rejects missing patch component
+PASS rejects shell metacharacters in version
+PASS rejects leading option-like version
+PASS same version is a no-op
+PASS older version is refused
+PASS newer version is offered without mutation
+PASS invalid candidate returns usage
+PASS unknown installed version fails closed
+PASS CLI self-update defaults to read-only check
+PASS CLI advertises explicit apply step
+PASS CLI apply without artifact directory is usage error
+PASS CLI rejects missing candidate version
+PASS fleet check accepts dnf check-update status 100
+PASS fleet check uses cached read-only DNF arguments
+PASS fleet check reports check-update operational failure
+PASS valid signed release installs
+PASS new install contains release fixture
+PASS previous install is retained
+PASS expired signed metadata is rejected
+PASS expired signed metadata is rejected leaves current install untouched
+PASS invalid calendar expiry is rejected
+PASS invalid calendar expiry is rejected leaves current install untouched
+PASS untrusted signer is rejected
+PASS untrusted signer is rejected leaves current install untouched
+PASS artifact checksum mismatch is rejected
+PASS artifact checksum mismatch is rejected leaves current install untouched
+PASS missing artifact checksum entry is rejected
+PASS missing artifact checksum entry is rejected leaves current install untouched
+PASS duplicate artifact checksum entries are rejected
+PASS duplicate artifact checksum entries are rejected leaves current install untouched
+PASS duplicate expiry declarations are rejected
+PASS duplicate expiry declarations are rejected leaves current install untouched
+PASS malformed pinned fingerprint is rejected
+PASS missing detached signature is rejected
+PASS relative artifact directory is rejected
+PASS symlink artifact directory is rejected
+PASS symlinked artifact directory is rejected
+PASS invalid release version is rejected
+PASS operator cancellation returns failure without applying
+PASS cancelled install leaves live tree unchanged
+FAIL archive containing symlink is rejected (got rc=0 expected=1)
+FAIL symlink archive cannot replace live install (got <no> expected <yes>)
+PASS failed new CLI self-test reports failure
+PASS failed self-test restores previous executable
+PASS failed self-test does not leave new tree active
+PASS symlinked detached signature is rejected
+PASS symlinked trust fingerprint is rejected
+PASS missing installation root fails safely
+PASS missing installation root remains absent
+PASS already-installed version is a no-op
+PASS same-version apply preserves installation
+
+Self-update test summary: 53 checks, 2 failures
+SUITE FAILED: tests/test_selfupdate.sh
+=== tests/test_selfupdate_paths.sh
+PASS regular absolute trust file accepted
+PASS directory rejected as trust file
+PASS file rejected as install directory
+PASS symlinked parent rejected
+PASS symlinked install parent rejected
+PASS root install target outside approved prefixes rejected
+PASS root rejects /etc install target
+PASS root rejects /usr install target
+PASS root rejects /tmp install target
+PASS non-normalized or traversing target rejected: /opt/../etc/stackalign
+PASS non-normalized or traversing target rejected: /opt//stackalign
+PASS non-normalized or traversing target rejected: /opt/./stackalign
+PASS non-normalized or traversing target rejected: /usr/local/../etc
+PASS trailing slash install target rejected
+PASS relative install target rejected
+PASS filesystem root install target rejected
+PASS root rejects group/world-writable parent
+
+Self-update path test summary: 17 checks, 0 failures
+=== tests/test_service.sh
+ok   - service command injection rejected
+ok   - health dispatch ok
+ok   - unknown service -> 64
+stackalign: snapshot created (20261229T023930Z-t)
+ok   - healthy: reloads, returns 0
+ok   - bad config: rolled back, restarted, rc=1, never reloaded
+ok   - rollback failure returns to caller and never reports recovery
+ok   - restart failure after rollback is critical
+ok   - persistent failure: exit 99 + CRITICAL
+ok   - no snapshot id: refused, nothing run
+ok   - inactive: reload skipped
+ok   - SA_SERVICE_FORCE=1 reloads inactive
+ok   - plan mode: no actions
+passed=12 failed=0
+=== tests/test_sftp.sh
+ok   reject paths outside production SFTP roots
+ok   reject sshd group directive injection
+ok   reject sshd path directive injection
+ok   reject non-canonical sshd path
+ok   reject symlinked sshd path component
+ok   symlinked public key rejected
+ok   bad user 'root'
+ok   bad user 'Alice'
+ok   bad user 'a b'
+ok   bad user '../x'
+ok   bad user 'a;b'
+ok   bad user ''
+ok   bad user '-rf'
+ok   bad key (opts)
+ok   bad key (two)
+ok   bad key (dss)
+ok   missing key file
+ok   reject directory at authorized-keys target
+ok   unsafe key target rejected before account creation
+ok   no useradd on bad input
+ok   add alice ok
+ok   group created when missing
+ok   useradd flags (nologin, no home skeleton)
+ok   password hash uses stdin and secret is absent from argv
+ok   chroot root-owned 0755
+ok   upload dir owned by user 0700
+ok   key file content
+ok   key file mode 644
+ok   key file root-owned
+ok   re-add rotates key
+ok   no second useradd
+ok   group not recreated
+ok   existing normal account refused
+ok   no key written for refused account
+ok   remove non-SFTP account refused
+ok   no userdel for bob
+ok   refuse symlinked authorized-keys target on removal
+ok   unsafe key target rejected before user deletion
+ok   remove sftp user ok
+ok   userdel without -r
+ok   key removed
+ok   data kept
+ok   render has: Match Group sftponly
+ok   render has: ChrootDirectory /tmp/tmp.eLhoxcKJV3/sftp/%u
+ok   render has: ForceCommand internal-sftp -d /files
+ok   render has: AuthorizedKeysFile /tmp/tmp.eLhoxcKJV3/keys/%u
+ok   render has: PasswordAuthentication no
+ok   render has: AuthenticationMethods publickey
+ok   render has: PermitTTY no
+ok   render has: AllowTcpForwarding no
+ok   render has: Match all
+ok   enable ok
+ok   drop-in installed
+ok   sshd -t ran
+ok   sshd reloaded
+ok   no temp files left
+ok   sshd -t failure => rc 1
+ok   previous drop-in restored
+ok   no reload after failed check
+ok   first-time failure removes drop-in
+ok   reload failure => rc 1
+ok   reload failure restores previous
+ok   list members
+=== tests/test_sftp_openssh.sh
+SKIP: OpenSSH server is not installed
+=== tests/test_site.sh
+site helper tests: PASS
+=== tests/test_site_cli.sh
+site CLI tests: PASS
+=== tests/test_state.sh
+state tests: sqlite3 missing
+SUITE FAILED: tests/test_state.sh
+=== tests/test_timing.sh
+test_timing: disabled mode, output preservation, timing output, and exit-status propagation passed
+=== tests/test_tls_certbot_plan.sh
+TLS Certbot HTTP-01 plan tests: PASS
+=== tests/test_tls_clients.sh
+TLS client discovery tests: PASS
+=== tests/test_tls_clock.sh
+PASS: synchronized clock accepted and timezone reported
+PASS: unsynchronized clock rejected
+PASS: certificate planning is gated before downstream work
+PASS: unverifiable clock rejected
+PASS: timezone uncertainty reported separately without misclassifying UTC synchronization
+PASS: TLS preflight stops before scheduler inspection when clock is unsynchronized
+TLS clock enforcement tests: PASS
+=== tests/test_tls_status.sh
+TLS status tests: PASS
+=== tests/test_toml.sh
+PASS: TOML subset parser assertions passed.
+=== tests/test_update.sh
+update apply fail-closed tests: PASS
+=== tests/test_update_apply_blocked.sh
+update apply gate: PASS
+=== tests/test_update_cli.sh
+update CLI fail-closed tests: PASS
+=== tests/test_update_plan.sh
+update plan input validation tests: PASS
+=== tests/test_update_transaction.sh
+PASS success
+PASS already-at-target
+PASS install-fails-rolled-back
+PASS reload-fails-rolled-back
+PASS rollback-fails
+PASS rollback-unverified
+PASS rollback-reload-fails
+PASS old-rpm-uncached
+PASS no-dnf-before-rollback-ready
+PASS reject-bad-package 'nginx;touch /tmp/stackalign-pwn'
+PASS reject-bad-package '$(id)'
+PASS reject-bad-package '-y'
+PASS reject-bad-package '../x'
+PASS reject-bad-package ''
+update transaction tests (FAKES): PASS
+=== tests/test_validate.sh
+shared input validators: PASS
+=== tests/test_validate_text_file.sh
+text file validation tests: PASS
+=== tests/test_verify.sh
+ok   throwaway keys created
+ok   valid release => 0
+ok   prints the verified path
+ok   lowercase pin accepted
+ok   tampered artifact => 5
+ok   tampered SHA256SUMS (bad signature) => 4
+ok   attacker-signed, key not in keyring => 4
+ok   attacker key in keyring but not pinned => 4
+ok   wrong pinned fingerprint => 4
+ok   malformed pin => 64
+ok   expired metadata => 6
+ok   no expiry line => 6
+ok   malformed expiry => 6
+ok   invalid calendar date => 6
+ok   duplicate expiry declarations => 6
+ok   artifact not listed => 5
+ok   duplicate entries => 5
+ok   empty signature file => 4
+ok   missing signature file => 64
+ok   unsafe artifact name => 64
+ok   fake gpgv: good status => 0
+ok   revoked key => 4
+ok   expired key => 4
+ok   GOODSIG without VALIDSIG => 4
+ok   two VALIDSIG lines => 4
+ok   signing subkey is fine when PRIMARY matches pin
+ok   primary fingerprint differs from pin => 4
+ok   upgrade ok
+ok   same version ok
+ok   downgrade refused (1.10 -> 1.9, numeric not lexical)
+ok   environment override cannot authorize rollback
+ok   pre-release tags rejected
+=== tests/test_tune_math.py (PROVISIONAL tuner)
+test_T10_slave_web_local_db_cost_can_be_zero (__main__.TuningContract.test_T10_slave_web_local_db_cost_can_be_zero) ... ok
+test_T11_worker_db_connections (__main__.TuningContract.test_T11_worker_db_connections) ... ok
+test_T12_auto_profile_boundary (__main__.TuningContract.test_T12_auto_profile_boundary) ... ok
+test_T13_buffer_pool_lower_boundary (__main__.TuningContract.test_T13_buffer_pool_lower_boundary) ... ok
+test_T14_buffer_pool_upper_and_raw (__main__.TuningContract.test_T14_buffer_pool_upper_and_raw) ... ok
+test_T15_unknown_workload (__main__.TuningContract.test_T15_unknown_workload) ... ok
+test_T16_unknown_role (__main__.TuningContract.test_T16_unknown_role) ... ok
+test_T17_redis_overrides_independent (__main__.TuningContract.test_T17_redis_overrides_independent) ... ok
+test_T18_external_redis_zero_local_cost (__main__.TuningContract.test_T18_external_redis_zero_local_cost) ... ok
+test_T19_numeric_lexical_rejections (__main__.TuningContract.test_T19_numeric_lexical_rejections) ... ok
+test_T1_reserve_decomposition (__main__.TuningContract.test_T1_reserve_decomposition) ... ok
+test_T20_numeric_overflow (__main__.TuningContract.test_T20_numeric_overflow) ... ok
+test_T21_zero_child_rss (__main__.TuningContract.test_T21_zero_child_rss) ... ok
+test_T22_refusal_is_explicit (__main__.TuningContract.test_T22_refusal_is_explicit) ... ok
+test_T23_policy_floor_not_a_fixed_cost (__main__.TuningContract.test_T23_policy_floor_not_a_fixed_cost) ... ok
+test_T24_db_base_override (__main__.TuningContract.test_T24_db_base_override) ... ok
+test_T25_shell_syntax_is_data_not_executed (__main__.TuningContract.test_T25_shell_syntax_is_data_not_executed) ... ok
+test_T26_pool_reported_when_no_php_child_fits (__main__.TuningContract.test_T26_pool_reported_when_no_php_child_fits) ... ok
+test_T27_lean_floor_391 (__main__.TuningContract.test_T27_lean_floor_391) ... ok
+test_T28_standard_floor_3389 (__main__.TuningContract.test_T28_standard_floor_3389) ... ok
+test_T2_swap_usable_ceiling (__main__.TuningContract.test_T2_swap_usable_ceiling) ... ok
+test_T3_512_no_swap (__main__.TuningContract.test_T3_512_no_swap) ... ok
+test_T4_512_swap512 (__main__.TuningContract.test_T4_512_swap512) ... ok
+test_T5_1024_no_swap (__main__.TuningContract.test_T5_1024_no_swap) ... ok
+test_T6_wordpress_low_ram_is_arithmetic_refusal (__main__.TuningContract.test_T6_wordpress_low_ram_is_arithmetic_refusal) ... ok
+test_T7_xcart_fixed_cost_decomposition (__main__.TuningContract.test_T7_xcart_fixed_cost_decomposition) ... ok
+test_T8_xcart_2048_standard (__main__.TuningContract.test_T8_xcart_2048_standard) ... ok
+test_T9_xcart_1536_advisory_or_arithmetic (__main__.TuningContract.test_T9_xcart_1536_advisory_or_arithmetic) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 2.418s
+
+OK
+RESULT: FAIL
+make: *** [Makefile:26: test] Error 1

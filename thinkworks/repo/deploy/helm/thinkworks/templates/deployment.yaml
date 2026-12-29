@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "thinkworks.fullname" . }}-control-plane
+  labels:
+    app.kubernetes.io/name: thinkworks
+    app.kubernetes.io/component: control-plane
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: thinkworks
+      app.kubernetes.io/component: control-plane
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: thinkworks
+        app.kubernetes.io/component: control-plane
+    spec:
+      containers:
+        - name: control-plane
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args: ["thinkworks.control:app"]
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: THINKWORKS_SLO_END_TO_END_P99_MS
+              value: "{{ .Values.slo.endToEndLatencyP99Ms }}"
+            - name: THINKWORKS_VOICE_FRAME_MS
+              value: "{{ .Values.voicePath.frameMs }}"
+            - name: THINKWORKS_MAX_SESSIONS
+              value: "{{ .Values.voicePath.maxConcurrentSessions }}"
+            - name: THINKWORKS_ROM_MANIFEST
+              value: "{{ .Values.weightRom.manifestPath }}"
+            - name: THINKWORKS_ROM_PCR_INDEX
+              value: "{{ .Values.weightRom.tpmPcrIndex }}"
+            - name: THINKWORKS_ROM_EXPECTED_PCR
+              value: "{{ .Values.weightRom.expectedPcr }}"
+          resources: {{- toYaml .Values.resources.controlPlane | nindent 12 }}
+          readinessProbe:
+            httpGet: { path: /healthz, port: http }
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }

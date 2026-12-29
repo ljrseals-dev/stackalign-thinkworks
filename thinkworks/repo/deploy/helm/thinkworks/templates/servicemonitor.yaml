@@ -1,0 +1,16 @@
+{{- if .Values.observability.prometheus.serviceMonitor }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ include "thinkworks.fullname" . }}
+  labels:
+    app.kubernetes.io/name: thinkworks
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: thinkworks
+  endpoints:
+    - port: metrics
+      interval: 15s
+      path: /metrics
+{{- end }}

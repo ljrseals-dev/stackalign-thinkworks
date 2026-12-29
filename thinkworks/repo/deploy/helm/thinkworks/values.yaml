@@ -1,0 +1,52 @@
+replicaCount: 1
+
+image:
+  repository: stackalign/thinkworks
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+# Reference SKU. Per-node, not per-cluster.
+node:
+  hostCpuCount: 2
+  llmCardCount: 4
+  asrCardCount: 2
+  romModuleCount: 1
+  hbmPerCardGB: 80
+
+voicePath:
+  frameMs: 10
+  endToEndBudgetMs: 300
+  maxConcurrentSessions: 64
+  batchCap:
+    # Hard cap per decode slot. Never raise to meet throughput.
+    decodeSlotBudgetMs: 20
+    safetyMargin: 0.8
+
+slo:
+  # The promises. See docs/ops/slo-error-budget.md.
+  endToEndLatencyP99Ms: 300
+  timeToFirstTokenP99Ms: 20
+  asrWerP99: 0.12
+  jitterP99Ms: 5
+  freezeOnBudgetExhausted: true
+
+observability:
+  otelEndpoint: "http://otel-collector:4317"
+  prometheus:
+    serviceMonitor: true
+  grafana:
+    dashboards: true
+
+weightRom:
+  manifestPath: /var/lib/thinkworks/rom/manifest.json
+  tpmPcrIndex: 16
+  expectedPcr: ""  # filled at provisioning time; attestation fails if empty
+
+resources:
+  controlPlane:
+    requests: { cpu: "2", memory: "4Gi" }
+  voicePipeline:
+    requests: { cpu: "4", memory: "8Gi" }
+
+nodeSelector: {}
+tolerations: []

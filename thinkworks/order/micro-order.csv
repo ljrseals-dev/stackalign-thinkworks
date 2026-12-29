@@ -1,0 +1,10 @@
+line,item,search_term,qty,unit_price_usd,status
+1,Motherboard micro-ATX with 2x PCIe x16-size slots,micro ATX motherboard two PCIe x16,1,,verify
+2,CPU for that board,desktop CPU matching socket,1,,verify
+3,DDR5 memory 64GB kit,DDR5 64GB kit,1,,verify
+4,GPU 16GB or more (stands in for TW-LLM-X and TW-ASR-A),16GB graphics card,1,,verify
+5,TPM 2.0 module (skip if board has firmware TPM),TPM 2.0 module,1,,verify
+6,NVMe SSD 2TB,2TB NVMe SSD,1,,verify
+7,Power supply 850W,850W ATX power supply,1,,verify GPU need
+8,Micro-ATX case,micro ATX case airflow,1,,verify GPU length
+9,2.5GbE or faster NIC if not onboard,2.5GbE PCIe NIC,1,,optional
